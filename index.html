@@ -120,7 +120,7 @@ nav a:hover{color:var(--ink)}
 .path{list-style:none;margin:0;padding:0;position:relative}
 .path::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--deep),var(--cyan))}
 .path li{position:relative;padding:0 0 30px 44px}
-.path li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--deep)}
+.path li::before{content:"";box-sizing:border-box;position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--deep)}
 .path li:last-child::before{border-color:var(--cyan);background:var(--cyan)}
 .path h3{font-size:20px;margin-bottom:6px}
 .path p{color:var(--mute);margin:0;font-size:16px}
@@ -135,7 +135,7 @@ nav a:hover{color:var(--ink)}
 <p class="lead">I came to automation from medicine and frontend development. Both taught me to look for the root cause first.</p>
 <ol class="path">
 <li><h3>Medical doctor</h3><p>Where I learned to listen, ask the right questions and work carefully with sensitive data.</p></li>
-<li><h3>Frontend developer</h3><p>5+ years at EPAM Systems, building websites and web apps. This site started as <a href="2019.html">my developer portfolio in 2019</a>.</p></li>
+<li><h3>Frontend developer</h3><p>5+ years at EPAM Systems, building websites and web apps.</p></li>
 <li><h3>AI automation consultant</h3><p>Now I build n8n workflows, AI agents and CRM automations for businesses.</p></li>
 </ol>
 </div>
@@ -160,6 +160,9 @@ footer{padding:26px max(5vw,16px);color:var(--slate);font-size:14px;text-align:c
 #contact .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,5vw,72px);align-items:center}
 #contact .intro .lead{margin-bottom:26px}
 .form{background:rgba(17,34,64,.82);backdrop-filter:blur(12px);border:1px solid var(--bcyan);border-radius:16px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:480px){.form .row2{grid-template-columns:1fr}}
+.form .opt{font-weight:500;letter-spacing:0;text-transform:none}
 .form label{display:grid;gap:7px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--slate)}
 .form input,.form textarea{font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#0A192F;border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
 .form textarea{min-height:130px;resize:vertical}
@@ -167,6 +170,11 @@ footer{padding:26px max(5vw,16px);color:var(--slate);font-size:14px;text-align:c
 .form button{justify-self:start;cursor:pointer;font:600 16px "DM Sans",sans-serif}
 .form .note{margin:0;color:var(--mute);font-size:14px}
 .form .note a{color:var(--cyan)}
+.form .note:empty{display:none}
+.form button[disabled]{opacity:.6;cursor:wait}
+.thanks{text-align:center;padding:30px 10px}
+.thanks h3{font-size:24px;margin:0 0 10px}
+.thanks p{color:var(--mute);margin:0}
 @media(max-width:860px){#contact .wrap{grid-template-columns:1fr}}
 </style>
 <section id="contact" class="band"><div class="wrap">
@@ -181,11 +189,11 @@ footer{padding:26px max(5vw,16px);color:var(--slate);font-size:14px;text-align:c
 </div>
 </div>
 <form class="form" id="cform">
-<label>YOUR NAME<input name="name" autocomplete="name" required></label>
+<div class="row2"><label>FIRST NAME<input name="fname" autocomplete="given-name" required></label><label>LAST NAME<input name="lname" autocomplete="family-name" required></label></div>
 <label>YOUR EMAIL<input name="email" type="email" autocomplete="email" required></label>
 <label>WHAT TAKES YOUR TEAM THE MOST TIME?<textarea name="msg" required placeholder="For example: we copy leads from forms into the CRM by hand."></textarea></label>
 <button class="btn main" type="submit">Send</button>
-<p class="note">Prefer your own email app? <a href="#" class="mailme">Email me</a></p>
+<p class="note" id="fstatus" role="status" aria-live="polite"></p>
 </form>
 </div></section>
 
@@ -304,17 +312,27 @@ const toTop=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0
 if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 toTop();addEventListener('load',()=>{toTop();setTimeout(toTop,60)});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')==='#')return;
   if(a.getAttribute('href')==='#top'){e.preventDefault();scrollTo({top:0,behavior:still?'auto':'smooth'});return}
   const el=document.querySelector(a.getAttribute('href'));if(!el)return;
   e.preventDefault();el.scrollIntoView({behavior:still?'auto':'smooth'});
 });
 const to=()=>['nataliya.kuziv25','gmail.com'].join('@');
-document.querySelectorAll('.mailme').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question')}));
-document.getElementById('cform').addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target;
-  const body=`${f.msg.value}\n\n${f.name.value}\n${f.email.value}`;
-  location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question from '+f.name.value)+'&body='+encodeURIComponent(body);
+/* Contact form: sent to HubSpot (form "NK contact me GitHub form"), which creates the contact and emails Nataliya */
+const HS='https://api-eu1.hsforms.com/submissions/v3/integration/submit/149798872/b14018e7-2c08-48dc-95bc-88d732241450';
+document.getElementById('cform').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('button'),st=document.getElementById('fstatus');
+  btn.disabled=true;btn.textContent='Sending…';st.textContent='';
+  const fields=[['firstname',f.fname.value.trim()],['lastname',f.lname.value.trim()],['email',f.email.value.trim()],['message',f.msg.value.trim()]].filter(([,v])=>v).map(([name,value])=>({objectTypeId:'0-1',name,value}));
+  try{
+    const r=await fetch(HS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title}})});
+    if(!r.ok)throw new Error(r.status);
+    f.innerHTML='<div class="thanks"><h3>Thank you!</h3><p>Your message is on its way. I\'ll be in touch soon.</p></div>';
+  }catch(err){
+    btn.disabled=false;btn.textContent='Send';
+    st.innerHTML='Something went wrong. Please try again, or <a href="#" class="mailme">email me</a>.';
+    st.querySelector('.mailme').addEventListener('click',ev=>{ev.preventDefault();location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question')});
+  }
 });
 document.getElementById('cases').innerHTML=cases.map(c=>`<a class="case" href="${gh+c[0]}"><img src="img/${c[0]}.jpg" alt="" loading="lazy" width="640" height="480"><div>${c[4]?`<em>${c[4]}</em>`:''}<h3>${c[1]}</h3><p>${c[2]}</p><small>${c[3]}</small></div></a>`).join('');
 }
