@@ -167,6 +167,11 @@ footer{padding:26px max(5vw,16px);color:var(--slate);font-size:14px;text-align:c
 .form button{justify-self:start;cursor:pointer;font:600 16px "DM Sans",sans-serif}
 .form .note{margin:0;color:var(--mute);font-size:14px}
 .form .note a{color:var(--cyan)}
+.form .note:empty{display:none}
+.form button[disabled]{opacity:.6;cursor:wait}
+.thanks{text-align:center;padding:30px 10px}
+.thanks h3{font-size:24px;margin:0 0 10px}
+.thanks p{color:var(--mute);margin:0}
 @media(max-width:860px){#contact .wrap{grid-template-columns:1fr}}
 </style>
 <section id="contact" class="band"><div class="wrap">
@@ -185,7 +190,7 @@ footer{padding:26px max(5vw,16px);color:var(--slate);font-size:14px;text-align:c
 <label>YOUR EMAIL<input name="email" type="email" autocomplete="email" required></label>
 <label>WHAT TAKES YOUR TEAM THE MOST TIME?<textarea name="msg" required placeholder="For example: we copy leads from forms into the CRM by hand."></textarea></label>
 <button class="btn main" type="submit">Send</button>
-<p class="note">Prefer your own email app? <a href="#" class="mailme">Email me</a></p>
+<p class="note" id="fstatus" role="status" aria-live="polite"></p>
 </form>
 </div></section>
 
@@ -304,17 +309,27 @@ const toTop=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0
 if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 toTop();addEventListener('load',()=>{toTop();setTimeout(toTop,60)});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')==='#')return;
   if(a.getAttribute('href')==='#top'){e.preventDefault();scrollTo({top:0,behavior:still?'auto':'smooth'});return}
   const el=document.querySelector(a.getAttribute('href'));if(!el)return;
   e.preventDefault();el.scrollIntoView({behavior:still?'auto':'smooth'});
 });
 const to=()=>['nataliya.kuziv25','gmail.com'].join('@');
-document.querySelectorAll('.mailme').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question')}));
-document.getElementById('cform').addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target;
-  const body=`${f.msg.value}\n\n${f.name.value}\n${f.email.value}`;
-  location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question from '+f.name.value)+'&body='+encodeURIComponent(body);
+/* Contact form: sent to HubSpot (form "NK contact me GitHub form"), which creates the contact and emails Nataliya */
+const HS='https://api-eu1.hsforms.com/submissions/v3/integration/submit/149798872/b14018e7-2c08-48dc-95bc-88d732241450';
+document.getElementById('cform').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('button'),st=document.getElementById('fstatus');
+  btn.disabled=true;btn.textContent='Sending…';st.textContent='';
+  const fields=[['firstname',f.name.value.trim()],['email',f.email.value.trim()],['message',f.msg.value.trim()]].map(([name,value])=>({objectTypeId:'0-1',name,value}));
+  try{
+    const r=await fetch(HS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title}})});
+    if(!r.ok)throw new Error(r.status);
+    f.innerHTML='<div class="thanks"><h3>Thank you!</h3><p>Your message is on its way. I\'ll be in touch soon.</p></div>';
+  }catch(err){
+    btn.disabled=false;btn.textContent='Send';
+    st.innerHTML='Something went wrong. Please try again, or <a href="#" class="mailme">email me</a>.';
+    st.querySelector('.mailme').addEventListener('click',ev=>{ev.preventDefault();location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question')});
+  }
 });
 document.getElementById('cases').innerHTML=cases.map(c=>`<a class="case" href="${gh+c[0]}"><img src="img/${c[0]}.jpg" alt="" loading="lazy" width="640" height="480"><div>${c[4]?`<em>${c[4]}</em>`:''}<h3>${c[1]}</h3><p>${c[2]}</p><small>${c[3]}</small></div></a>`).join('');
 }
