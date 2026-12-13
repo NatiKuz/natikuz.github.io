@@ -7,21 +7,24 @@
 <meta name="description" content="Nataliya Kuziv, AI automation consultant. AI agents, n8n workflows, HubSpot and GoHighLevel CRM automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#04070e;--bg2:#08111f;--card:#0c1729;--line:#1a2c47;--ink:#e8f1f8;--mute:#9db0c4;--cyan:#4fd8ee;--deep:#0a5c8c}
+:root{color-scheme:dark;--bg:#0A192F;--bg2:#112240;--card:#112240;--ai:#0E3A52;--line:rgba(136,146,176,.3);--bcyan:rgba(0,229,255,.3);--ink:#F4F6FF;--mute:#A9B4D0;--slate:#8892B0;--cyan:#00E5FF;--cyan2:#7DF3FF;--deep:#0E3A52;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
 h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
 a{color:var(--cyan)}
+a:hover{color:var(--cyan2)}
 img{max-width:100%;display:block}
 .band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{color:var(--mute);max-width:62ch;margin:0 0 36px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--cyan)}
-.btn.main{background:var(--cyan);color:#03121c}
+.btn.main{background:var(--cyan);color:#0A192F}
+.btn.main:hover{background:var(--cyan2);color:#0A192F}
+.btn.ghost:hover{color:var(--cyan)}
 .btn.ghost{color:var(--ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -30,9 +33,9 @@ img{max-width:100%;display:block}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgba(4,7,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,25,47,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-nav .home{font-family:"Space Grotesk",sans-serif;font-weight:600;margin-right:auto;color:var(--ink);font-size:17px}
+nav .home{font-family:"Sora",sans-serif;font-weight:600;margin-right:auto;color:var(--ink);font-size:17px}
 nav .links{display:flex;gap:22px}
 nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
 nav a:hover{color:var(--ink)}
@@ -41,32 +44,32 @@ nav a:hover{color:var(--ink)}
 <nav><div class="wrap"><a class="home" href="#top">Nataliya Kuziv</a><span class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></span></div></nav>
 
 <style>
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;background:#03050b url(img/hero.jpg) 72% center/cover no-repeat;padding-inline:max(5vw,16px)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,11,.92) 0%,rgba(3,5,11,.6) 38%,rgba(3,5,11,0) 62%)}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;background:#0A192F url(img/hero.jpg) 72% center/cover no-repeat;padding-inline:max(5vw,16px)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,47,.94) 0%,rgba(10,25,47,.62) 38%,rgba(10,25,47,.12) 62%),linear-gradient(0deg,#0A192F 0%,rgba(10,25,47,0) 18%)}
 .hero .wrap{position:relative;width:100%;z-index:1}
 #herofx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:760px){#herofx{display:none}}
 .hero .txt{max-width:560px}
 .hero h1{font-size:clamp(42px,6vw,72px)}
-.hero .role{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.4vw,26px);color:var(--cyan);margin:14px 0 18px}
-.hero p{color:#c9d6e3;margin:0 0 30px;max-width:48ch}
+.hero .role{font-family:"Sora",sans-serif;font-size:clamp(20px,2.4vw,26px);color:var(--cyan);margin:14px 0 18px}
+.hero p{color:var(--ink);margin:0 0 30px;max-width:48ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-@media(max-width:760px){.hero{align-items:flex-end;padding-bottom:40px;background-size:auto 56%;background-position:92% 4%}.hero::before{background:linear-gradient(0deg,#03050b 0%,#03050b 42%,rgba(3,5,11,.25) 62%,rgba(3,5,11,0) 100%)}}
+@media(max-width:760px){.hero{align-items:flex-end;padding-bottom:40px;background-size:auto 56%;background-position:92% 4%}.hero::before{background:linear-gradient(0deg,#0A192F 0%,#0A192F 42%,rgba(10,25,47,.25) 62%,rgba(10,25,47,0) 100%)}}
 </style>
 <header class="hero"><canvas id="herofx" aria-hidden="true"></canvas><div class="wrap"><div class="txt">
 <h1>Nataliya Kuziv</h1>
 <div class="role">AI automation consultant</div>
 <p>I build AI agents and automations that take repetitive work off your team. Mostly in n8n, HubSpot and GoHighLevel, connected to the tools you already use.</p>
-<div class="cta"><a class="btn main" href="#work">See my work</a><a class="btn ghost" href="https://www.linkedin.com/in/nataliya-kuziv-429b90184/">Connect on LinkedIn</a></div>
+<div class="cta"><a class="btn main" href="#work">See my work</a><a class="btn ghost" href="#contact">Let's talk</a></div>
 </div></div></header>
 
 <style>
 #services{background:var(--bg2)}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.svc div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.svc div{background:var(--bg);border:1px solid var(--bcyan);border-radius:16px;padding:26px}
 .svc h3{font-size:21px;margin-bottom:10px}
 .svc p{color:var(--mute);margin:0 0 14px;font-size:16px}
-.svc small{color:var(--cyan);font-size:14px}
+.svc small{font-family:var(--mono);color:var(--slate);font-size:13.5px;font-weight:500}
 </style>
 <section id="services" class="band"><div class="wrap">
 <h2>What I can do for your business</h2>
@@ -75,14 +78,14 @@ nav a:hover{color:var(--ink)}
 </div></section>
 
 <style>
-.net{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,rgba(20,90,140,.45),transparent 55%),radial-gradient(ellipse at 85% 70%,rgba(30,70,160,.4),transparent 55%),linear-gradient(160deg,#071428,#050a16 60%,#08182e);min-height:clamp(240px,26vw,330px);display:flex;align-items:center;justify-content:center;text-align:center;padding:48px max(5vw,16px)}
+.net{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,rgba(20,90,140,.45),transparent 55%),radial-gradient(ellipse at 85% 70%,rgba(30,70,160,.4),transparent 55%),linear-gradient(160deg,#0C1E38,#0A192F 60%,#0D2140);min-height:clamp(240px,26vw,330px);display:flex;align-items:center;justify-content:center;text-align:center;padding:48px max(5vw,16px)}
 .net canvas{position:absolute;inset:0;width:100%;height:100%}
-.net::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,10,22,.62) 0%,rgba(5,10,22,.25) 50%,rgba(5,10,22,0) 75%);pointer-events:none}
+.net::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,25,47,.62) 0%,rgba(10,25,47,.25) 50%,rgba(10,25,47,0) 75%);pointer-events:none}
 .net .msg{position:relative;z-index:1;max-width:1200px}
 .net h2{font-size:clamp(28px,3.8vw,50px);margin:0 0 14px;white-space:nowrap}
 @media(max-width:600px){.net h2{white-space:normal;text-wrap:balance}}
-.net .stack{font-family:"Space Grotesk",sans-serif;font-size:clamp(19px,2.3vw,26px);color:var(--cyan);margin:0 0 14px}
-.net .ind{color:#b9c9d8;font-size:clamp(15px,1.6vw,17px);margin:0}
+.net .stack{font-family:"Sora",sans-serif;font-size:clamp(19px,2.3vw,26px);color:var(--cyan);margin:0 0 14px}
+.net .ind{color:var(--mute);font-size:clamp(15px,1.6vw,17px);margin:0}
 </style>
 <section class="net" aria-label="What I do"><canvas id="netc" aria-hidden="true"></canvas><div class="msg">
 <h2>AI automation that works with people</h2>
@@ -92,25 +95,27 @@ nav a:hover{color:var(--ink)}
 
 <style>
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.case{background:var(--card);border:1px solid var(--bcyan);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .case:hover{border-color:var(--cyan);transform:translateY(-3px)}
 .case img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
 .case div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .case h3{font-size:19px}
 .case p{color:var(--mute);margin:0;font-size:15.5px;flex:1}
-.case small{color:var(--cyan);font-size:13.5px}
-.case em{font-style:normal;font-size:13px;color:#7f93a8}
+.case small{font-family:var(--mono);color:var(--slate);font-size:12.5px;font-weight:500}
+.case em{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--cyan)}
 .more{margin-top:34px}
 </style>
 <section id="work" class="band"><div class="wrap">
 <h2>Selected work</h2>
-<p class="lead">Six of my 28 case studies. Client projects are under NDA, so they are described in a general way, without names.</p>
+<p class="lead">A few of my case studies. Client projects are under NDA, so they are described in a general way, without names.</p>
 <div class="cases" id="cases"></div>
-<div class="more"><a class="btn ghost" href="https://github.com/NatiKuz/automation-portfolio">See all 28 case studies on GitHub</a></div>
+<div class="more"><a class="btn ghost" href="https://github.com/NatiKuz/automation-portfolio">See all case studies on GitHub</a></div>
 </div></section>
 
 <style>
 #about{background:var(--bg2)}
+.me{position:relative;max-width:420px;margin:0 0 34px}
+.me img{position:relative;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .path{list-style:none;margin:0;padding:0;position:relative}
 .path::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--deep),var(--cyan))}
@@ -125,11 +130,12 @@ nav a:hover{color:var(--ink)}
 </style>
 <section id="about" class="band"><div class="wrap about">
 <div>
+<figure class="me"><img src="img/nataliya.webp" alt="Nataliya Kuziv" width="760" height="688" loading="lazy"></figure>
 <h2>My path</h2>
 <p class="lead">I came to automation from medicine and frontend development. Both taught me to look for the root cause first.</p>
 <ol class="path">
 <li><h3>Medical doctor</h3><p>Where I learned to listen, ask the right questions and work carefully with sensitive data.</p></li>
-<li><h3>Frontend developer</h3><p>5+ years of building websites and web apps. This site started as <a href="2019.html">my developer portfolio in 2019</a>.</p></li>
+<li><h3>Frontend developer</h3><p>5+ years at EPAM Systems, building websites and web apps. This site started as <a href="2019.html">my developer portfolio in 2019</a>.</p></li>
 <li><h3>AI automation consultant</h3><p>Now I build n8n workflows, AI agents and CRM automations for businesses.</p></li>
 </ol>
 </div>
@@ -144,20 +150,45 @@ nav a:hover{color:var(--ink)}
 </div></section>
 
 <style>
-#contact{text-align:center;background:radial-gradient(ellipse at 50% 120%,#0b3a5c 0%,var(--bg) 65%)}
-#contact .lead{margin-inline:auto}
-.links2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-footer{padding:26px max(5vw,16px);color:#6f8297;font-size:14px;text-align:center;border-top:1px solid var(--line)}
+.ch{display:flex;gap:10px;flex-wrap:wrap}
+.ch a{font-size:15px;min-height:44px;padding:0 18px}
+footer{padding:26px max(5vw,16px);color:var(--slate);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+/* Variant A: simple form on a background image */
+#contact{position:relative;overflow:hidden;background:#0A192F}
+#contact::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) 30% center/cover no-repeat;transform:scaleX(-1);opacity:.55}
+#contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,47,.35) 0%,rgba(10,25,47,.85) 55%,#0A192F 100%),linear-gradient(0deg,#0A192F 0%,rgba(10,25,47,0) 25%,rgba(10,25,47,0) 75%,#0A192F 100%)}
+#contact .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,5vw,72px);align-items:center}
+#contact .intro .lead{margin-bottom:26px}
+.form{background:rgba(17,34,64,.82);backdrop-filter:blur(12px);border:1px solid var(--bcyan);border-radius:16px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.form label{display:grid;gap:7px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--slate)}
+.form input,.form textarea{font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#0A192F;border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+.form textarea{min-height:130px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.18)}
+.form button{justify-self:start;cursor:pointer;font:600 16px "DM Sans",sans-serif}
+.form .note{margin:0;color:var(--mute);font-size:14px}
+.form .note a{color:var(--cyan)}
+@media(max-width:860px){#contact .wrap{grid-template-columns:1fr}}
 </style>
 <section id="contact" class="band"><div class="wrap">
+<div class="intro">
 <h2>Let's talk about your process</h2>
 <p class="lead">Tell me what takes too much of your team's time. I'll tell you honestly if automation can help, and how.</p>
-<div class="links2">
-<a class="btn main" href="https://www.linkedin.com/in/nataliya-kuziv-429b90184/">LinkedIn</a>
-<a class="btn ghost" href="https://github.com/NatiKuz/automation-portfolio">GitHub portfolio</a>
+<div class="ch">
+<a class="btn ghost" href="https://www.upwork.com/freelancers/~013dff18636d3b18cc">Upwork</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/nataliya-kuziv-429b90184/">LinkedIn</a>
 <a class="btn ghost" href="https://www.youtube.com/@NataliyaKuziv-n8n">YouTube</a>
+<a class="btn ghost" href="https://github.com/NatiKuz/automation-portfolio">GitHub portfolio</a>
 </div>
+</div>
+<form class="form" id="cform">
+<label>YOUR NAME<input name="name" autocomplete="name" required></label>
+<label>YOUR EMAIL<input name="email" type="email" autocomplete="email" required></label>
+<label>WHAT TAKES YOUR TEAM THE MOST TIME?<textarea name="msg" required placeholder="For example: we copy leads from forms into the CRM by hand."></textarea></label>
+<button class="btn main" type="submit">Send</button>
+<p class="note">Prefer your own email app? <a href="#" class="mailme">Email me</a></p>
+</form>
 </div></section>
+
 <footer>© 2026 Nataliya Kuziv</footer>
 
 <script>
@@ -172,7 +203,7 @@ document.getElementById('svc').innerHTML=svc.map(s=>`<div><h3>${s[0]}</h3><p>${s
 const gh='https://github.com/NatiKuz/automation-portfolio/tree/main/case-studies/';
 const cases=[
  ["ai-b2b-sales-pipeline","AI-powered B2B sales pipeline","Researches 75 companies and prepares up to 250 personalized emails every night, with human approval.","n8n · PostgreSQL · OpenAI · SendGrid","Client project, NDA"],
- ["gohighlevel-crm-audit","GoHighLevel CRM audit and workflow fixes","Found and fixed the root causes of CRM problems for an online education company, with SOPs.","GoHighLevel · n8n · Kit · Conversational AI","Client project, NDA"],
+ ["gohighlevel-crm-audit","GoHighLevel CRM audit and workflow fixes","Found and fixed the root causes of CRM problems for an online education company, with SOPs.","GoHighLevel · n8n · Kit · Conversational AI","Client project, NDA · 5-star review on Upwork"],
  ["stripe-payment-to-saas-access","Stripe payments to SaaS account access","Creates, pauses, restores and suspends SaaS accounts automatically from Stripe payment events.","n8n · Stripe · REST API · CRM · Slack","Client project, NDA"],
  ["ai-voice-booking-agent","AI voice booking agent","Books and cancels barbershop appointments by phone, 24/7, with real-time staff availability.","n8n · Vapi · MCP · OpenAI · Google Calendar","Test project"],
  ["pdf-purchase-order-parser-claude","PDF purchase order parser with Claude","Reads PDF purchase orders from Gmail and writes headers and line items to Google Sheets.","n8n · Gmail · Claude · Google Sheets",""],
@@ -182,7 +213,7 @@ const cases=[
 const cv=document.getElementById('netc'),cx=cv.getContext('2d');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,dpr=1,pts=[],run=false;
-const cols=['79,216,238','90,150,255','140,200,255','255,170,110'];
+const cols=['0,229,255','90,150,255','140,200,255','255,170,110'];
 function seed(){
   const n=Math.round(Math.min(220,Math.max(70,W*H/3800)));
   pts=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H*1.6-H*.3,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()<.14?2.8+Math.random()*3:1.1+Math.random()*1.5,c:cols[i%17===0?3:Math.floor(Math.random()*3)],g:Math.random()<.13}));
@@ -197,7 +228,7 @@ function draw(){
   const P=pts.map(p=>({...p,y:p.y+off*.6}));
   for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){
     const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-    if(d<19000){cx.strokeStyle=`rgba(120,200,245,${.5*(1-d/19000)})`;cx.lineWidth=.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    if(d<19000){cx.strokeStyle=`rgba(0,229,255,${.38*(1-d/19000)})`;cx.lineWidth=.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
   }}
   for(const p of P){
     if(p.g){const gr=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,40);gr.addColorStop(0,`rgba(${p.c},.6)`);gr.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=gr;cx.beginPath();cx.arc(p.x,p.y,40,0,7);cx.fill()}
@@ -221,20 +252,27 @@ function hsize(){
   hc.width=hW*hd;hc.height=hH*hd;hx.setTransform(hd,0,0,hd,0,0);
   const iw=2200,ih=1242,sc=Math.max(hW/iw,hH/ih),dw=iw*sc,dh=ih*sc,ox=(hW-dw)*.72,oy=(hH-dh)*.5;
   const t=htxt.getBoundingClientRect();
-  box={x0:ox+dw*.37,x1:ox+dw*.5,y0:oy+dh*.12,y1:oy+dh*.95,t:{l:t.left-r.left-30,r:t.right-r.left+40,tp:t.top-r.top-40,b:t.bottom-r.top+30}};
-  hp=[];for(let i=0;i<85;i++)hp.push(hspawn(true));
+  box={ox,oy,dw,dh,x0:ox+dw*.42,x1:ox+dw*.70,y0:oy+dh*.14,y1:oy+dh*.88,t:{l:t.left-r.left-30,r:t.right-r.left+40,tp:t.top-r.top-40,b:t.bottom-r.top+30}};
+  hp=[];for(let i=0;i<95;i++)hp.push(hspawn(true));
 }
+/* particles fly in from around the page and settle into nat_ai's head */
 function hspawn(any){
-  const b=box,x=b.x0+Math.random()*(b.x1-b.x0),y=b.y0+Math.random()*(b.y1-b.y0);
-  const p={x,y,sx:x,vx:-(.22+Math.random()*.5),vy:-(.01+Math.random()*.14),life:0,max:500+Math.random()*900,r:Math.random()<.15?1.8+Math.random()*1.6:.8+Math.random()*1.1,c:Math.random()<.08?'255,175,115':Math.random()<.5?'95,220,240':'125,170,255'};
-  if(any){const k=Math.random()*p.max;p.x+=p.vx*k;p.y+=p.vy*k;p.life=k}
+  const b=box,R=Math.random;
+  const tx=b.x0+R()*(b.x1-b.x0),ty=b.y0+R()*(b.y1-b.y0);
+  let x,y;const k=R();
+  if(k<.6){x=b.ox+b.dw*(.02+R()*.3);y=hH*(R()*1.1-.05)}          // the trail on the left
+  else if(k<.8){x=b.x0+R()*(b.x1-b.x0+120);y=R()<.5?-10:hH+10}   // from top and bottom
+  else{x=Math.min(hW+10,b.x1+160+R()*200);y=hH*R()}              // from the right
+  const p={x,y,tx,ty,sp:.45+R()*.7,life:0,r:R()<.15?1.8+R()*1.6:.8+R()*1.1,c:R()<.08?'255,175,115':R()<.5?'0,229,255':'125,170,255'};
+  if(any){const f=R()*.9;p.x+= (tx-x)*f;p.y+=(ty-y)*f;p.life=60}
   return p;
 }
 function halpha(p){
   const t=box.t,inX=p.x>t.l&&p.x<t.r,inY=p.y>t.tp&&p.y<t.b;
-  let a=Math.min(1,p.life/40)*Math.min(1,(p.max-p.life)/90);
+  const d=Math.hypot(p.tx-p.x,p.ty-p.y);
+  let a=Math.min(1,p.life/50)*Math.min(1,d/45);
   if(inX&&inY)a*=.6;
-  if(p.x<20||p.y<10)a=0;
+  if(p.x<20||p.y<4||p.y>hH-4)a*=.0;
   return Math.max(0,a);
 }
 function hdraw(){
@@ -242,7 +280,7 @@ function hdraw(){
   const A=hp.map(halpha);
   for(let i=0;i<hp.length;i++)for(let j=i+1;j<hp.length;j++){
     const a=hp[i],c=hp[j],dx=a.x-c.x,dy=a.y-c.y,d=dx*dx+dy*dy;
-    if(d<6000){const al=.32*(1-d/6000)*Math.min(A[i],A[j])**2;if(al>.01){hx.strokeStyle=`rgba(130,205,245,${al})`;hx.lineWidth=.7;hx.beginPath();hx.moveTo(a.x,a.y);hx.lineTo(c.x,c.y);hx.stroke()}}
+    if(d<6000){const al=.32*(1-d/6000)*Math.min(A[i],A[j])**2;if(al>.01){hx.strokeStyle=`rgba(0,229,255,${al})`;hx.lineWidth=.7;hx.beginPath();hx.moveTo(a.x,a.y);hx.lineTo(c.x,c.y);hx.stroke()}}
   }
   hp.forEach((p,i)=>{if(A[i]<=.01)return;hx.fillStyle=`rgba(${p.c},${.95*A[i]})`;hx.shadowColor=`rgba(${p.c},${A[i]})`;hx.shadowBlur=p.r>1.8?10:5;hx.beginPath();hx.arc(p.x,p.y,p.r,0,7);hx.fill()});
   hx.shadowBlur=0;
@@ -250,7 +288,11 @@ function hdraw(){
 function htick(t){
   if(!hrun)return;
   const dt=Math.min(3,(t-last)/16.7||1);last=t;
-  hp.forEach((p,i)=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life+=dt;if(p.life>p.max)hp[i]=hspawn(false)});
+  hp.forEach((p,i)=>{
+    const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy)||1,v=p.sp*Math.max(.22,Math.min(1,d/140))*dt;
+    p.x+=dx/d*v;p.y+=dy/d*v;p.life+=dt;
+    if(d<3)hp[i]=hspawn(false);
+  });
   hdraw();requestAnimationFrame(htick);
 }
 const heroRo=new ResizeObserver(()=>{if(innerWidth>760){hsize();hdraw()}});heroRo.observe(hero);
@@ -266,6 +308,13 @@ document.addEventListener('click',e=>{
   if(a.getAttribute('href')==='#top'){e.preventDefault();scrollTo({top:0,behavior:still?'auto':'smooth'});return}
   const el=document.querySelector(a.getAttribute('href'));if(!el)return;
   e.preventDefault();el.scrollIntoView({behavior:still?'auto':'smooth'});
+});
+const to=()=>['nataliya.kuziv25','gmail.com'].join('@');
+document.querySelectorAll('.mailme').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question')}));
+document.getElementById('cform').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const body=`${f.msg.value}\n\n${f.name.value}\n${f.email.value}`;
+  location.href='mailto:'+to()+'?subject='+encodeURIComponent('Automation question from '+f.name.value)+'&body='+encodeURIComponent(body);
 });
 document.getElementById('cases').innerHTML=cases.map(c=>`<a class="case" href="${gh+c[0]}"><img src="img/${c[0]}.jpg" alt="" loading="lazy" width="640" height="480"><div>${c[4]?`<em>${c[4]}</em>`:''}<h3>${c[1]}</h3><p>${c[2]}</p><small>${c[3]}</small></div></a>`).join('');
 }
