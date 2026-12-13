@@ -120,7 +120,7 @@ nav a:hover{color:var(--ink)}
 .path{list-style:none;margin:0;padding:0;position:relative}
 .path::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--deep),var(--cyan))}
 .path li{position:relative;padding:0 0 30px 44px}
-.path li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--deep)}
+.path li::before{content:"";box-sizing:border-box;position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--deep)}
 .path li:last-child::before{border-color:var(--cyan);background:var(--cyan)}
 .path h3{font-size:20px;margin-bottom:6px}
 .path p{color:var(--mute);margin:0;font-size:16px}
@@ -135,7 +135,7 @@ nav a:hover{color:var(--ink)}
 <p class="lead">I came to automation from medicine and frontend development. Both taught me to look for the root cause first.</p>
 <ol class="path">
 <li><h3>Medical doctor</h3><p>Where I learned to listen, ask the right questions and work carefully with sensitive data.</p></li>
-<li><h3>Frontend developer</h3><p>5+ years at EPAM Systems, building websites and web apps. This site started as <a href="2019.html">my developer portfolio in 2019</a>.</p></li>
+<li><h3>Frontend developer</h3><p>5+ years at EPAM Systems, building websites and web apps.</p></li>
 <li><h3>AI automation consultant</h3><p>Now I build n8n workflows, AI agents and CRM automations for businesses.</p></li>
 </ol>
 </div>
